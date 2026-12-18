@@ -72,6 +72,9 @@ function renderChips() {
 }
 
 function noResults() {
+  if (!snapshot.items.length) {
+    return emptyMessage("inbox", "No work yet", "Jobs will appear here when they’re added.", "reload", "Refresh");
+  }
   if (!jobs.length) {
     return emptyMessage("inbox", "No work yet", "Jobs will appear here when they’re added.",
       "normal", "Show normal data");
@@ -96,7 +99,8 @@ function render() {
   page = Math.min(page, pages);
   const start = (page - 1) * perPage;
   const slice = results.slice(start, start + perPage);
-  $("result-count").textContent = `${total} ${total === 1 ? "job" : "jobs"}, page ${page} of ${pages}`;
+  $("total").textContent = `${total} ${total === 1 ? "job" : "jobs"}`;
+  $("result-count").textContent = `${$("total").textContent}, page ${page} of ${pages}`;
   $("results").className = total ? layout : "";
   $("results").innerHTML = total ? `
     <div class="columns" aria-hidden="true"><span>Job</span><span>Status</span><span>Priority</span><span>Owners</span><span>Due date</span></div>
@@ -226,6 +230,7 @@ function bindControls() {
       document.querySelector(".toolbar").scrollIntoView();
       $("results").querySelector("[data-job]").focus({ preventScroll: true });
     } else if (button.id === "close") dialog.close();
+    else if (button.id === "reload") location.reload();
     else if (button.id === "normal") setMode("normal");
     else if (button.id === "all") changeScope("All work");
     else if (["reset", "clear"].includes(button.id)) changeScope(scope);
