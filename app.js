@@ -46,6 +46,7 @@ function renderNav() {
   $("clients").innerHTML = clients.map(({ name }) => link(name, clientMark(name))).join("");
   $("person").innerHTML = identity(people.get($("profile").value));
   document.querySelector("h1").textContent = scope;
+  document.querySelector("h1").classList.toggle("client-title", clients.some(c => c.name === scope));
   document.title = scope + " · Workroom";
   $("client").parentElement.hidden = clients.some(c => c.name === scope);
 }
@@ -176,7 +177,10 @@ function bindControls() {
   };
   $("open-nav").onclick = () => toggleNav(true);
   $("close-nav").onclick = $("shade").onclick = () => toggleNav(false);
-  mobile.onchange = () => toggleNav(false);
+  mobile.onchange = () => {
+    if (!$("shade").hidden) toggleNav(false);
+    $("sidebar").inert = mobile.matches;
+  };
   $("sidebar").inert = mobile.matches;
 
   document.addEventListener("keydown", event => {
@@ -193,6 +197,10 @@ function bindControls() {
 
   document.addEventListener("click", event => {
     if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
+    if (event.target.closest(".job .owners, .job .deadline")) {
+      event.target.closest(".job").querySelector("[data-job]").click();
+      return;
+    }
     const button = event.target.closest("button");
     if (!button) return;
     const data = button.dataset;
