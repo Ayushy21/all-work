@@ -1,58 +1,37 @@
-# Frontend assignment: "What do I do first?"
+# Workroom · All work
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A responsive production tracker built from the [assignment template](https://github.com/automation-gif/frontend-assignment) with HTML, CSS and JavaScript.
 
-![The starting screen](docs/starting-screen.png)
+**[Open the live app](https://ayushy21.github.io/all-work/)** · [Read the one-page design note and AI disclosure](docs/design.md) · [View the commit history](https://github.com/Ayushy21/all-work/commits/main/)
 
-All names, clients and brands in this repo are made up.
+![All work with overdue jobs first](docs/all-work.png)
 
-## Your task
+## Try the three states
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+| State | Jobs | What to check |
+| --- | ---: | --- |
+| [Normal](https://ayushy21.github.io/all-work/) | 50 | Select Blocked to see the four blocked jobs across five clients. |
+| [Empty](https://ayushy21.github.io/all-work/?mode=empty) | 0 | Return to normal data from the empty screen. |
+| [Overloaded](https://ayushy21.github.io/all-work/?mode=overloaded) | 250 | Search for `WRD-128-5` or page through ten sets of 25 jobs. |
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+Use the dataset menu at the top to switch states. The moon button switches themes. Select a summary to filter the list and select it again to clear it. The counts follow the current workspace, search and field filters.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+Press `/` to search. Open a job for its complete details and press Escape to close it. Choose a team member at the bottom of the sidebar to preview their assignments in My work. The initial profile is Riya Menon, the producer. Stars and theme are stored in the current browser.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+[Phone preview](docs/phone.png) · [Dark theme](docs/dark.png) · [Original screen](docs/starting-screen.png)
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## Run locally
 
-**AI tools are allowed.** Add a short note on how you used them.
+From the repository root, serve the static files over HTTP.
 
-## Run it
-
-No install needed. From this folder:
-
-```bash
-python3 -m http.server 8000
-# or: npx serve .
+```sh
+python -m http.server 8000
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Open [localhost on port 8000](http://localhost:8000). No build or package installation is required. Run `node --test` with Node 22 to check date handling, sorting, overlapping risks, filters and dataset sizes.
 
-## The data
+## Data and assets
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+The original JSON files in [data](data/) are unchanged. The reference day is November 20, 2026, read from `work-items.json`. Overloaded mode makes four additional copies in memory with ID suffixes. A computed day offset and searchable text are also kept in memory.
 
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+[Inter](assets/Inter-LICENSE.txt) and [Lucide icons](assets/Lucide-LICENSE.txt) are served locally. The summary illustrations, workspace symbol and fictional client marks are custom SVGs.
