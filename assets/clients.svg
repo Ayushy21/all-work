@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="Sunrise" viewBox="0 0 24 24" fill="#fa9016">
+    <circle cx="12" cy="12" r="6"/>
+    <path stroke="#fa9016" stroke-width="2.6" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  </symbol>
+  <symbol id="Kestrel" viewBox="0 0 24 24" fill="#387af3">
+    <path d="m1 5 22-2-6 7H6zm5 7h11l-5 5H9zm4 7h4l-2 3z"/>
+  </symbol>
+  <symbol id="Bloom" viewBox="0 0 24 24" fill="#f16aa8">
+    <path fill-rule="evenodd" d="M8 6a4 4 0 1 1 8 0 4 4 0 1 1 4 7 4 4 0 1 1-7 5 4 4 0 1 1-8-4A4 4 0 1 1 8 6m1 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+  </symbol>
+  <symbol id="Northwind" viewBox="0 0 24 24" fill="#14b7a2">
+    <path d="M2 21V6l6-3v15zm14 0V6l6-3v15zM9 4l6 4v12l-6-4z"/>
+  </symbol>
+  <symbol id="Halo" viewBox="0 0 24 24" fill="#9862ee">
+    <path d="M1 9 6 3h3L7 9zm8 0 2-6h2l2 6zm8 0-2-6h3l5 6zM1 11h6l4 10zm8 0h6l-3 11zm8 0h6L13 21z"/>
+  </symbol>
+</svg>
