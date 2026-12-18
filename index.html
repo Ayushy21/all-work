@@ -3,56 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <title>All work · Workroom</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}
+  </script>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
+  <aside id="sidebar" aria-label="Workspace">
+    <div class="logo"><img src="assets/mark.svg" alt="" width="32" height="32">Workroom
+      <button id="close-nav" class="square mobile" aria-label="Close navigation"><i data-icon="x"></i></button>
+    </div>
     <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
-
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
-
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <h2>Workspace</h2>
+      <div id="workspace"></div>
+      <h2>Clients</h2>
+      <div id="clients"></div>
     </nav>
+    <label class="profile">
+      <span id="person"></span><i data-icon="chevrons-up-down"></i>
+      <select id="profile" aria-label="View as team member"></select>
+    </label>
   </aside>
-
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+  <div id="shade" hidden></div>
+  <main>
+    <header>
+      <button id="open-nav" class="square mobile" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+      <div class="heading">
+        <h1>All work</h1>
+        <div class="date"><i data-icon="calendar-days"></i><time id="date"></time></div>
+      </div>
+      <label class="control select">
+        <i data-icon="database"></i><span id="mode-name">Normal</span><i data-icon="chevron-down"></i>
+        <select id="mode" aria-label="Dataset">
+          <option value="normal">Normal</option>
+          <option value="empty">Empty</option>
+          <option value="overloaded">Overloaded (5×)</option>
+        </select>
+      </label>
+      <button id="theme" class="control square" aria-label="Switch theme"></button>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section id="summary" aria-label="Filter jobs by deadline or status"></section>
+    <section aria-label="Find work">
+      <div class="toolbar">
+        <label class="control search">
+          <i data-icon="search"></i>
+          <input type="search" id="query" aria-label="Search work" placeholder="Search work..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button class="control" id="filters" aria-expanded="false" aria-controls="fields">
+          <i data-icon="sliders-horizontal"></i>Filter<span id="filter-count" hidden></span>
+        </button>
+        <label class="control select sorting">
+          <i data-icon="arrow-up-down"></i><span id="sort-name">Urgency</span><i data-icon="chevron-down"></i>
+          <select id="sort" aria-label="Sort by">
+            <option value="urgency">Urgency</option>
+            <option value="date">Due date</option>
+            <option value="priority">Priority</option>
+            <option value="client">Client</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+        <div id="layout" role="group" aria-label="View">
+          <button class="square" aria-label="List view" title="List view" aria-pressed="true" data-layout="list"><i data-icon="list"></i></button>
+          <button class="square" aria-label="Grid view" title="Grid view" aria-pressed="false" data-layout="grid"><i data-icon="layout-grid"></i></button>
+        </div>
+      </div>
+      <div id="fields" hidden></div>
+      <div id="active" hidden></div>
+    </section>
+    <section aria-label="Jobs">
+      <span role="status" class="sr" id="result-count"></span>
+      <div id="results">Loading work…</div>
+      <div id="pagination"></div>
+    </section>
   </main>
-
+  <dialog id="details" aria-labelledby="detail-title"></dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>
